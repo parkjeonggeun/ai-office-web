@@ -1,0 +1,27 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f4f4f6; color: #1c1c1e; }
+main { max-width: 760px; margin: 0 auto; padding: 16px; }
+.login { text-align: center; padding-top: 18vh; }
+header { display: flex; justify-content: space-between; align-items: center; }
+header h1 { font-size: 20px; }
+.tabs { display: flex; gap: 8px; margin: 8px 0 12px; }
+.tabs button, .toggle button, .pills button { border: 1px solid #c9c9cf; background: #fff; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.tabs button.active, .toggle button.active, .pills button.active { background: #1c1c1e; color: #fff; }
+.feed { display: flex; flex-direction: column; gap: 10px; min-height: 40vh; }
+.bubble { max-width: 78%; padding: 10px 14px; border-radius: 16px; white-space: pre-wrap; word-break: break-word; }
+.bubble .who { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; opacity: .75; }
+.bubble.me { align-self: flex-end; background: #FEE500; border-bottom-right-radius: 4px; }
+.bubble.pickle { align-self: flex-start; background: #d3f4e5; border-bottom-left-radius: 4px; }
+.bubble.muse { align-self: flex-start; background: #e4ddfb; border-bottom-left-radius: 4px; }
+.badge { align-self: center; font-size: 12px; color: #555; background: #e9e9ee; border-radius: 999px; padding: 3px 12px; }
+.meeting-badge { font-size: 11px; font-weight: 700; opacity: .7; }
+.status { color: #666; font-size: 13px; min-height: 18px; }
+.composer { position: sticky; bottom: 0; background: #f4f4f6; padding: 10px 0; display: flex; flex-direction: column; gap: 8px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.row input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid #c9c9cf; border-radius: 12px; font-size: 16px; }
+#send { padding: 10px 18px; border: 0; border-radius: 12px; background: #1c1c1e; color: #fff; cursor: pointer; }
+@media (max-width: 430px) { /* covers 390px phones */
+  main { padding: 10px; }
+  .bubble { max-width: 88%; }
+  .tabs button, .toggle button { padding: 6px 10px; font-size: 14px; }
+}

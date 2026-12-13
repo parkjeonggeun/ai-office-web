@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 비서실</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="config.js"></script>
+</head>
+<body>
+<main id="login-view" class="login">
+  <h1>AI 비서실</h1>
+  <p id="login-note">Google 계정으로 로그인하세요.</p>
+  <div id="google-btn"></div>
+</main>
+
+<main id="app-view" hidden>
+  <header>
+    <h1>AI 비서실</h1>
+    <button id="logout" type="button">로그아웃</button>
+  </header>
+  <nav class="tabs">
+    <button id="tab-instruct" class="active" type="button">비서실 지시</button>
+    <button id="tab-room" type="button">에이전트 채팅방</button>
+  </nav>
+
+  <section id="panel-instruct">
+    <div id="instruct-feed" class="feed"></div>
+    <p id="status-line" class="status"></p>
+    <div class="composer">
+      <div class="row">
+        <label>대상
+          <select id="target">
+            <option value="web">메타 뮤즈</option>
+            <option value="pickle">피클 AI</option>
+          </select>
+        </label>
+        <div class="toggle" role="group" aria-label="질문 방식">
+          <button id="mode-single" class="active" type="button">💬 1회 질문</button>
+          <button id="mode-meeting" type="button">🤝 자동 회의</button>
+        </div>
+      </div>
+      <div id="turn-pills" class="row pills" hidden>
+        <button type="button" data-turns="4">4턴</button>
+        <button type="button" data-turns="6">6턴</button>
+        <button type="button" data-turns="8">8턴</button>
+      </div>
+      <div class="row">
+        <input id="message" type="text" autocomplete="off">
+        <button id="send" type="button">보내기</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-room" hidden>
+    <div id="room-feed" class="feed"></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
